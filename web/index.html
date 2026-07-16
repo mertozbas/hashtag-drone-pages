@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>Hashtag Drone · Etkileşimli 3D</title>
+  <meta name="description" content="Hashtag Robotics ayarlanabilir mikro drone gövdesini 3D incele, parçalarına ayır, montaj sırasını oynat ve motor açıklığını doğrula.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="viewer-page">
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <main class="viewer-shell">
+    <div class="scene-stage" id="scene-stage">
+      <canvas id="drone-canvas" aria-label="Hashtag Drone döndürülebilir üç boyutlu modeli"></canvas>
+      <div id="label-layer" class="label-layer" aria-hidden="true"></div>
+      <div class="scene-grid" aria-hidden="true"></div>
+    </div>
+
+    <div class="loading-screen" id="loading-screen" role="status" aria-live="polite">
+      <div class="loading-mark">#</div>
+      <div class="loading-copy">
+        <strong>Dijital prototip hazırlanıyor</strong>
+        <span id="loading-text">Gövde geometrisi yükleniyor…</span>
+      </div>
+      <div class="loading-track"><span id="loading-bar"></span></div>
+    </div>
+
+    <header class="viewer-topbar">
+      <a class="brand" href="index.html" aria-label="Hashtag Robotics Drone">
+        <span class="brand-mark">#</span>
+        <span><b>Robotics</b><small>Hashtag Drone · v0.3</small></span>
+      </a>
+      <div class="top-actions">
+        <span class="prototype-badge"><i></i> Mekanik prototip</span>
+        <a class="button button-primary button-small" href="product.html">Ürün ve montaj rehberi <span>↗</span></a>
+      </div>
+    </header>
+
+    <section class="viewer-intro" aria-labelledby="viewer-title">
+      <p class="eyebrow">Ayarlanabilir # mikro-drone platformu</p>
+      <h1 id="viewer-title">Geometriyi sadece görme.<br><em>Nasıl çalıştığını çöz.</em></h1>
+      <p>Parçayı seç, gövdeyi patlat, montajı oynat ve motor merkezlerini ray üzerinde birlikte ayarla.</p>
+      <div class="intro-specs" aria-label="Temel teknik özellikler">
+        <span><b>62 × 62</b> mm varsayılan motor aralığı</span>
+        <span><b>47 mm</b> pervane sınıfı</span>
+        <span><b>PLA-CF</b> baskı profili</span>
+      </div>
+    </section>
+
+    <aside class="part-inspector" id="part-inspector" aria-hidden="true">
+      <div class="inspector-head">
+        <span id="inspector-type">Parça</span>
+        <button id="inspector-close" class="icon-button" type="button" aria-label="Parça bilgisini kapat">×</button>
+      </div>
+      <h2 id="inspector-name">Ana gövde</h2>
+      <p id="inspector-desc"></p>
+      <dl>
+        <div><dt>Malzeme</dt><dd id="inspector-material">—</dd></div>
+        <div><dt>Adet</dt><dd id="inspector-quantity">—</dd></div>
+      </dl>
+      <div class="tag-row" id="inspector-tags"></div>
+    </aside>
+
+    <div class="interaction-hint" id="interaction-hint">Sürükle: döndür · Tekerlek: yakınlaştır · Parçaya tıkla: incele</div>
+
+    <section class="control-dock" id="control-dock" aria-label="Drone 3D kontrolleri">
+      <div class="dock-tabs" role="tablist" aria-label="Kontrol grupları">
+        <button class="dock-tab active" type="button" data-tab="inspect" role="tab" aria-selected="true">İncele</button>
+        <button class="dock-tab" type="button" data-tab="assembly" role="tab" aria-selected="false">Montaj</button>
+        <button class="dock-tab" type="button" data-tab="adjust" role="tab" aria-selected="false">Ray ayarı</button>
+        <button class="dock-tab" type="button" data-tab="parts" role="tab" aria-selected="false">Parçalar</button>
+        <button class="dock-tab safety-tab" type="button" data-tab="safety" role="tab" aria-selected="false">Güvenlik</button>
+      </div>
+
+      <div class="dock-panel active" data-panel="inspect" role="tabpanel">
+        <div class="control-row wrap-row">
+          <div class="segmented" aria-label="Kamera görünümü">
+            <button class="active" type="button" data-view="iso">İzometrik</button>
+            <button type="button" data-view="top">Üst</button>
+            <button type="button" data-view="side">Yan</button>
+            <button type="button" data-view="front">Ön</button>
+          </div>
+          <label class="switch-control"><input id="auto-rotate" type="checkbox"><span></span> Otomatik döndür</label>
+          <label class="switch-control"><input id="labels-toggle" type="checkbox"><span></span> Etiketler</label>
+        </div>
+        <label class="range-control">
+          <span><b>Exploded view</b><output id="explode-output">0%</output></span>
+          <input id="explode-range" type="range" min="0" max="100" value="0">
+        </label>
+      </div>
+
+      <div class="dock-panel" data-panel="assembly" role="tabpanel" hidden>
+        <div class="assembly-head">
+          <div>
+            <span class="panel-kicker">8 aşamalı montaj</span>
+            <strong id="assembly-title">01 · Ana gövde</strong>
+          </div>
+          <button class="button button-primary button-small" id="assembly-play" type="button">▶ Montajı oynat</button>
+        </div>
+        <div class="step-scrubber" id="assembly-steps" aria-label="Montaj adımları"></div>
+        <p class="panel-note" id="assembly-note">İki sabit dikey ray ve merkez aviyonik tablası ana taşıyıcıyı oluşturur.</p>
+      </div>
+
+      <div class="dock-panel" data-panel="adjust" role="tabpanel" hidden>
+        <div class="adjust-grid">
+          <label class="range-control">
+            <span><b>Sol ↔ sağ motor merkezi</b><output id="x-spacing-output">62.0 mm</output></span>
+            <input id="x-spacing" type="range" min="57.4" max="78.6" value="62" step="0.1">
+          </label>
+          <label class="range-control">
+            <span><b>Ön ↔ arka motor merkezi</b><output id="y-spacing-output">62.0 mm</output></span>
+            <input id="y-spacing" type="range" min="53" max="71" value="62" step="0.1">
+          </label>
+        </div>
+        <div class="clearance-readout" id="clearance-readout">
+          <span><i class="status-dot"></i><b id="clearance-status">Geometri uygun</b></span>
+          <span>Pervane uç aralığı <b id="prop-gap">15.0 mm</b></span>
+          <span>Koruma aralığı <b id="guard-gap">8.0 mm</b></span>
+        </div>
+      </div>
+
+      <div class="dock-panel" data-panel="parts" role="tabpanel" hidden>
+        <div class="parts-strip" id="parts-strip"></div>
+      </div>
+
+      <div class="dock-panel" data-panel="safety" role="tabpanel" hidden>
+        <div class="safety-grid">
+          <div><span>01</span><p><b>Pervaneyi sök.</b> Ray veya motor yeri değişmeden önce güç kesilmeli.</p></div>
+          <div><span>02</span><p><b>Metal M3 kullan.</b> Baskı vidaları sadece kuru montaj ve uyum testi içindir.</p></div>
+          <div><span>03</span><p><b>Mikseri güncelle.</b> Motor aralığı değişince roll/pitch moment kolları da değişir.</p></div>
+          <div><span>04</span><p><b>Tezgâh testi yap.</b> Tek motor → pervanesiz titreşim → korumalı tether sırası.</p></div>
+        </div>
+      </div>
+
+      <div class="dock-footer">
+        <div class="visibility-toggles">
+          <label class="switch-control"><input id="guards-toggle" type="checkbox" checked><span></span> Korumalar</label>
+          <label class="switch-control"><input id="props-toggle" type="checkbox" checked><span></span> Pervaneler</label>
+          <label class="switch-control"><input id="electronics-toggle" type="checkbox" checked><span></span> Elektronik hacmi</label>
+        </div>
+        <button class="text-button" id="reset-view" type="button">Görünümü sıfırla ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>

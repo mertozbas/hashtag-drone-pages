@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <title>Hashtag Drone · Ürün, Baskı ve Montaj Rehberi</title>
+  <meta name="description" content="Hashtag Drone ayarlanabilir mikro-drone gövdesinin parça listesi, PLA-CF baskı ayarları, montaj sırası, ray kalibrasyonu ve güvenli test planı.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body class="product-page">
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <nav class="product-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">#</span>
+        <span><b>Robotics</b><small>Hashtag Drone · v0.3</small></span>
+      </a>
+      <div class="nav-links">
+        <a href="#montaj">Montaj</a>
+        <a href="#ayar">Ray ayarı</a>
+        <a href="#baski">Baskı</a>
+        <a href="#kullanim">Kullanım</a>
+        <a class="button button-primary button-small" href="index.html">3D'de incele</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="product-hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Hashtag Robotics · ayarlanabilir uçuş araştırma gövdesi</p>
+        <h1>Bir # işaretinden daha fazlası.<br><em>Ölçülebilir bir platform.</em></h1>
+        <p class="hero-lead">Crazyflie boyut sınıfından esinlenen, motor merkezleri X ve Y ekseninde ayarlanabilen, PLA-CF için hazırlanmış parametrik mikro-drone gövdesi. Her parça görülebilir, sökülebilir ve yeniden basılabilir.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="index.html">Etkileşimli 3D modeli aç <span>↗</span></a>
+          <a class="button button-ghost" href="#montaj">Montajı izle ↓</a>
+        </div>
+        <p class="prototype-callout"><b>Mekanik uyum prototipi.</b> Uçuşa uygunluğu doğrulanmamıştır; elektronik, kontrol dağılımı, titreşim ve yapısal test gerektirir.</p>
+      </div>
+      <div class="hero-metrics reveal" aria-label="Teknik özet">
+        <div><span>Varsayılan aks aralığı</span><strong>62 × 62<small>mm</small></strong></div>
+        <div><span>Ayarlanabilir X aralığı</span><strong>57.4–78.6<small>mm</small></strong></div>
+        <div><span>Ayarlanabilir Y aralığı</span><strong>53–71<small>mm</small></strong></div>
+        <div><span>Pervane sınıfı</span><strong>47<small>mm</small></strong></div>
+        <div><span>Motor</span><strong>7 × 16<small>mm</small></strong></div>
+        <div><span>Tam baskı tahmini</span><strong>25.57<small>g</small></strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="section-rule"></div>
+
+  <section class="section assembly-story" id="montaj">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">3D montaj anatomisi</p>
+        <h2>Hangi parçanın <em>ne zaman ve neden</em> takıldığını gör.</h2>
+        <p>Adımlar ilerledikçe model kendini toplar. Bir adıma tıklayabilir veya sayfayı aşağı kaydırabilirsin.</p>
+      </div>
+
+      <div class="story-layout">
+        <div class="story-viewer" aria-label="Kaydırmaya bağlı drone montaj animasyonu">
+          <canvas id="story-canvas"></canvas>
+          <div class="story-viewer-top">
+            <span><i></i> Canlı montaj</span>
+            <button id="story-replay" type="button">Baştan oynat ↺</button>
+          </div>
+          <div class="story-progress"><span id="story-progress"></span></div>
+          <p>Sürükleyerek modeli döndürebilirsin.</p>
+        </div>
+
+        <div class="story-steps" id="story-steps">
+          <article class="story-step active" data-step="0" tabindex="0">
+            <span>01</span><div><h3>Ana gövdeyi düz zemine al</h3><p>İki sabit dikey ray, 30.5 mm kontrolcü delikleri ve merkez aviyonik tablası referans geometrisini oluşturur. Çatlak, katman ayrılması ve tabla eğriliği olmamalı.</p></div>
+          </article>
+          <article class="story-step" data-step="1" tabindex="0">
+            <span>02</span><div><h3>İki markalı traversi yerleştir</h3><p>“Hashtag Robotics” oyuk yazılı traversler gövdenin üst yüzeyine oturur. Ön ve arka travers aynı merkez uzaklığında tutulur.</p></div>
+          </article>
+          <article class="story-step" data-step="2" tabindex="0">
+            <span>03</span><div><h3>Traversleri dört noktadan kilitle</h3><p>Her kesişimde alçak profilli M3 baş cebe oturur. Kuru uyum için baskı vida kullanılabilir; motorlu testte metal M3 × 8 mm ve nyloc somun gerekir.</p></div>
+          </article>
+          <article class="story-step" data-step="3" tabindex="0">
+            <span>04</span><div><h3>Motor podlarını X raylarına sür</h3><p>Anahtarlı alt kanal podun ray üstünde yalpalamasını engeller. Her pod yalnızca dış taraftaki M3 deliğinden kilitlenir; karşı delik sağ/sol ortak parça içindir.</p></div>
+          </article>
+          <article class="story-step" data-step="4" tabindex="0">
+            <span>05</span><div><h3>7 × 16 mm motorları bastır</h3><p>Motoru bölünmüş kupaya gövdesinden düz bastır. Mil üzerinden kuvvet uygulama. Kablo çıkışını merkeze bakacak şekilde hizala ve dört motorun yüksekliğini ölç.</p></div>
+          </article>
+          <article class="story-step" data-step="5" tabindex="0">
+            <span>06</span><div><h3>Elektroniği merkezde taşı</h3><p>30.5 mm kare delik düzeni uçuş kontrolcüsü/deck için ayrıldı. Pil kayışı ve kablo kanalları kullanılmalı; ağırlık merkezi geometrik merkeze getirilmeden güç testi yapılmamalı.</p></div>
+          </article>
+          <article class="story-step" data-step="6" tabindex="0">
+            <span>07</span><div><h3>İsteğe bağlı korumaları tak</h3><p>Korumalar düz basılır, ters çevrilir ve motor kupasına sürülür. Rayların en dar ayarında halkalar çakışabilir; açıklığı 3D ayar ekranında ayrıca doğrula.</p></div>
+          </article>
+          <article class="story-step" data-step="7" tabindex="0">
+            <span>08</span><div><h3>CW / CCW yönlerini çapraz eşleştir</h3><p>İki CW ve iki CCW pervane çapraz motorlara gider. Baskı pervaneler yalnızca görünüm ve kuru uyum içindir; güç altında dengeli enjeksiyon pervane kullan.</p></div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <section class="section" id="ayar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">Ray geometrisi</p>
+        <h2>Ayarlanabilir demek, <em>rastgele</em> demek değil.</h2>
+        <p>Dört motor her zaman merkeze göre simetrik kalmalı. X/Y değişikliği yalnızca fiziksel açıklığı değil, kontrol moment kollarını da değiştirir.</p>
+      </div>
+      <div class="engineering-grid">
+        <article class="engineering-card reveal">
+          <span class="card-index">X</span>
+          <h3>Motor pod rayı</h3>
+          <strong>57.4–78.6 mm</strong>
+          <p>Sol ve sağ motor merkezleri birlikte hareket eder. Pod kanalı traversi anahtarlar; dış M3 kilit sıkıldığında konum sabitlenir.</p>
+        </article>
+        <article class="engineering-card reveal">
+          <span class="card-index">Y</span>
+          <h3>Travers rayı</h3>
+          <strong>53–71 mm</strong>
+          <p>Ön ve arka travers ana gövdenin uzun slotlarında birlikte hareket eder. İki diyagonal ölçülerek karelik doğrulanır.</p>
+        </article>
+        <article class="engineering-card warning reveal">
+          <span class="card-index">Δ</span>
+          <h3>Kontrol dağılımı</h3>
+          <strong>Yeniden hesapla</strong>
+          <p>Motor merkezi değişince roll/pitch tork kolu değişir. Flight controller mixer / control-allocation modeli yeni ölçülerle güncellenmelidir.</p>
+        </article>
+      </div>
+      <div class="measurement-protocol reveal">
+        <h3>Simetri kontrol protokolü</h3>
+        <ol>
+          <li><b>Pervaneleri sök ve gücü kes.</b><span>Mekanik ayar enerji altında yapılmaz.</span></li>
+          <li><b>X ve Y merkez uzaklıklarını ölç.</b><span>Karşılıklı iki çift aynı değerde olmalı.</span></li>
+          <li><b>İki diyagonali karşılaştır.</b><span>Fark prototip toleransının üzerinde ise rayları yeniden hizala.</span></li>
+          <li><b>Tüm kilitleri çapraz sırayla sık.</b><span>Pod veya travers konumu sıkma sırasında kaymamalı.</span></li>
+          <li><b>CG ve mikseri tekrar doğrula.</b><span>Geometri değişikliğini yeni konfigürasyon olarak ele al.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <section class="section" id="parcalar">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">BOM ve açık dosyalar</p>
+        <h2>Her parça <em>adıyla, adediyle, riskiyle</em> ortada.</h2>
+      </div>
+      <div class="bom-wrap reveal">
+        <table class="bom-table">
+          <thead><tr><th>Parça</th><th>Adet</th><th>Üretim / tedarik</th><th>Kritik not</th><th>Dosya</th></tr></thead>
+          <tbody>
+            <tr><td>Ana # gövde</td><td>1</td><td>PLA-CF · FDM</td><td>30.5 mm deck düzeni</td><td><a href="../hashtag_base_frame_print.stl">STL</a></td></tr>
+            <tr><td>Markalı travers</td><td>2</td><td>PLA-CF · FDM</td><td>0.55 mm oyuk yazı</td><td><a href="../hashtag_crossbar_print.stl">STL</a></td></tr>
+            <tr><td>7 mm motor podu</td><td>4</td><td>PLA-CF · FDM</td><td>Dış M3 delikten kilit</td><td><a href="../hashtag_motor_slider_7mm_print.stl">STL</a></td></tr>
+            <tr><td>47 mm koruma</td><td>4</td><td>PLA-CF · FDM</td><td>Opsiyonel, ters takılır</td><td><a href="../hashtag_prop_guard_47mm_print.stl">STL</a></td></tr>
+            <tr><td>CW / CCW pervane</td><td>2 + 2</td><td>Yalnızca fit/display</td><td>Uçuşta kullanılmaz</td><td><a href="../hashtag_propeller_set_print.stl">STL</a></td></tr>
+            <tr><td>M3 baskı vida + somun</td><td>8 + 8</td><td>0.70 mm özel hatve</td><td>Yalnızca kuru montaj</td><td><a href="../hashtag_fastener_bolt_M3_print.stl">Vida</a> · <a href="../hashtag_fastener_nut_M3_print.stl">Somun</a></td></tr>
+            <tr><td>7 × 16 mm motor</td><td>4</td><td>Satın alınan donanım</td><td>0.8 mm mil</td><td>—</td></tr>
+            <tr><td>Metal M3 × 8 + nyloc</td><td>8 + 8</td><td>Uçuş testi donanımı</td><td>Baskı bağlantıyı değiştirir</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section print-section" id="baski">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">PLA-CF üretim profili</p>
+        <h2>Temiz yüzey, <em>ölçülebilir ray uyumu</em>.</h2>
+        <p>Profil Bambu PLA-CF ve P2S için hazırlanmıştır. Başka filamentte üretici profilinden yeniden dilimleme gerekir.</p>
+      </div>
+      <div class="print-grid">
+        <article class="print-card reveal"><span>01</span><h3>Filamenti kurut</h3><p>50 °C / 8 saat blast dryer veya 55 °C / 8 saat AMS 2 Pro / AMS HT. Baskı boyunca kuru tut.</p></article>
+        <article class="print-card reveal"><span>02</span><h3>Sertleştirilmiş nozzle</h3><p>0.4 mm hardened-steel nozzle kullan. Karbon fiber dolgulu filament paslanmaz nozzle'ı hızla aşındırır.</p></article>
+        <article class="print-card reveal"><span>03</span><h3>Yüzey ve katman</h3><p>230 °C nozzle, 55 °C textured PEI, 0.12 mm katman, Arachne, 4 duvar, %35 gyroid.</p></article>
+        <article class="print-card reveal"><span>04</span><h3>Detayı koru</h3><p>Dış duvar 40 mm/s, küçük çevre 25 mm/s, 0.12 mm elephant-foot compensation. Support ve ironing kapalı.</p></article>
+      </div>
+      <div class="plate-grid reveal">
+        <a href="../print_ready/hashtag_drone_fit_test_P2S.3mf"><b>Önce bunu bas</b><span>Ray + marka + vida uyum testi</span><strong>28 dk · 3.00 g</strong></a>
+        <a href="../print_ready/hashtag_drone_7mm_full_kit_P2S.3mf"><b>Tam mekanik kit</b><span>Gövde, pod, koruma, pervane, bağlantılar</span><strong>3 sa 07 dk · 25.57 g</strong></a>
+        <a href="../print_ready/hashtag_brand_props_upgrade_P2S.3mf"><b>Marka + prop yükseltmesi</b><span>Traversler, görsel pervaneler, bağlantılar</span><strong>58 dk · 6.31 g</strong></a>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-rule"></div>
+
+  <section class="section" id="kullanim">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="section-kicker">Güvenli devreye alma</p>
+        <h2>Baskı bittiğinde iş <em>bitmiş sayılmaz</em>.</h2>
+        <p>Bu sıra uçuş öncesi belirsizliği kontrollü biçimde azaltır. Bir aşama başarısızsa sonraki aşamaya geçilmez.</p>
+      </div>
+      <div class="commissioning">
+        <article class="commission-step reveal"><span>01</span><div><h3>Kuru mekanik montaj</h3><p>Fit-test parçasını ölç; ray boşluğu, marka okunabilirliği ve vida eşleşmesini doğrula. Tüm gövdeyi pervanesiz kur.</p><small>Çıkış kriteri: pod kayıyor, yalpalamıyor ve kilitleniyor.</small></div></article>
+        <article class="commission-step reveal"><span>02</span><div><h3>Metal bağlantıya geçiş</h3><p>Baskı vida/somunları metal M3 × 8 mm ve nyloc somunla değiştir. Katman çatlağı veya ezilme oluşturacak aşırı tork uygulama.</p><small>Çıkış kriteri: elle yükte ray konumu değişmiyor.</small></div></article>
+        <article class="commission-step reveal"><span>03</span><div><h3>Elektrik ve yön testi</h3><p>Pervaneler sökülüyken motor sırası, dönüş yönü, akım ve failsafe davranışını tek tek kontrol et.</p><small>Çıkış kriteri: motor mapping ve stop/failsafe deterministik.</small></div></article>
+        <article class="commission-step reveal"><span>04</span><div><h3>Pervanesiz titreşim testi</h3><p>Motorları kademeli sür; frame resonance, gevşeyen kilit, kablo sürtmesi ve motor kupası hareketini izle.</p><small>Çıkış kriteri: bağlantı gevşemiyor, anormal rezonans yok.</small></div></article>
+        <article class="commission-step reveal"><span>05</span><div><h3>Geometri ve kontrol doğrulama</h3><p>Gerçek motor merkezlerini flight controller mixer/control-allocation modeline işle; ağırlık merkezini ve sensör eksenlerini doğrula.</p><small>Çıkış kriteri: komutlanan eksen ve üretilen moment aynı yönde.</small></div></article>
+        <article class="commission-step reveal"><span>06</span><div><h3>Korumalı tether testi</h3><p>Dengeli enjeksiyon pervaneler, koruma, gözlük ve fiziksel çevre sınırıyla düşük throttle tether testi yap.</p><small>Çıkış kriteri: beklenmeyen yaw/roll, gevşeme veya ısı artışı yok.</small></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final-warning">
+    <div class="wrap warning-panel reveal">
+      <div>
+        <p class="section-kicker">Uçuş-kritik sınır</p>
+        <h2>3D model doğru görünür; <em>uçuş güvenliğini kanıtlamaz.</em></h2>
+      </div>
+      <ul>
+        <li>Baskı pervaneler güç altında kullanılmaz.</li>
+        <li>Baskı bağlantılar motorlu testten önce metal M3 ile değiştirilir.</li>
+        <li>PLA-CF darbe, sıcaklık ve katman yapışmasıyla ayrıca doğrulanır.</li>
+        <li>Elektronik, batarya, mixer ve failsafe bu CAD paketinin kapsamı dışındadır.</li>
+      </ul>
+      <a class="button button-primary" href="index.html?tab=safety">Güvenlik görünümünü aç <span>↗</span></a>
+    </div>
+  </section>
+
+  <footer class="product-footer">
+    <div class="wrap">
+      <div class="brand"><span class="brand-mark">#</span><span><b>Robotics</b><small>Hashtag World Company</small></span></div>
+      <p>Hashtag Drone v0.3 · Parametrik mekanik uyum prototipi · 2026</p>
+      <a href="../README.md">Teknik README</a>
+    </div>
+  </footer>
+
+  <script type="module" src="product.js"></script>
+</body>
+</html>
